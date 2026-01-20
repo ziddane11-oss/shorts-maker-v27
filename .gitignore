@@ -1,0 +1,38 @@
+# Build artifacts
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Nuitka
+*.build/
+*.dist/
+*.onefile-build/
+
+# Project files
+images_v27/
+Milkit_V27_*/
+MusicVideo_V27_*.mp4
+voice_v27.mp3
+hiphop_beat.mp3
+watermark_temp.png
+*.log
+nuitka-crash-report.xml
+
+# Environment
+.env
+config_v27.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
