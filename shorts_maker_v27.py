@@ -142,16 +142,24 @@ try:
 except ImportError:
     MISSING_DEPS.append("openai (pip install openai)")
 
-# MoviePy (v2.x 호환)
-try:
-    from moviepy import (
-        ImageClip, AudioFileClip, CompositeVideoClip, 
-        CompositeAudioClip, concatenate_videoclips
-    )
-    from moviepy.video.tools.subtitles import SubtitlesClip
-    import moviepy.audio.fx as afx
-except ImportError:
-    MISSING_DEPS.append("moviepy (pip install moviepy)")
+# MoviePy (v2.x 호환) - PyInstaller 빌드 환경에서 체크 비활성화
+# try:
+#     from moviepy import (
+#         ImageClip, AudioFileClip, CompositeVideoClip, 
+#         CompositeAudioClip, concatenate_videoclips
+#     )
+#     from moviepy.video.tools.subtitles import SubtitlesClip
+#     import moviepy.audio.fx as afx
+# except ImportError:
+#     MISSING_DEPS.append("moviepy (pip install moviepy)")
+
+# MoviePy는 항상 사용 가능하다고 가정 (빌드 시 포함됨)
+from moviepy import (
+    ImageClip, AudioFileClip, CompositeVideoClip, 
+    CompositeAudioClip, concatenate_videoclips
+)
+from moviepy.video.tools.subtitles import SubtitlesClip
+import moviepy.audio.fx as afx
 
 # 필수 의존성 체크
 if MISSING_DEPS:
@@ -159,7 +167,7 @@ if MISSING_DEPS:
     logger.error(error_msg)
     print(error_msg)
     print("\n위 패키지들을 설치한 후 다시 실행해주세요.")
-    exit(1)
+    sys.exit(1)
 
 # ==========================================
 # [STYLES] 이미지 스타일 프리셋

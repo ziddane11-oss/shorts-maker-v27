@@ -22,8 +22,21 @@ pyinstaller ^
     --add-data="openai_logo.png;." ^
     --add-data="config_v27.json;." ^
     --hidden-import=PIL._tkinter_finder ^
+    --hidden-import=moviepy ^
+    --hidden-import=moviepy.video.io.VideoFileClip ^
+    --hidden-import=moviepy.audio.io.AudioFileClip ^
+    --hidden-import=moviepy.video.VideoClip ^
+    --hidden-import=moviepy.audio.AudioClip ^
+    --hidden-import=moviepy.video.compositing.CompositeVideoClip ^
+    --hidden-import=moviepy.audio.AudioClip ^
+    --hidden-import=moviepy.video.io.ffmpeg_tools ^
+    --hidden-import=moviepy.video.fx.all ^
+    --hidden-import=moviepy.audio.fx.all ^
+    --hidden-import=moviepy.video.tools.subtitles ^
+    --copy-metadata imageio ^
+    --copy-metadata imageio_ffmpeg ^
+    --collect-all imageio_ffmpeg ^
     --collect-all customtkinter ^
-    --collect-all moviepy ^
     --collect-all openai ^
     --collect-all librosa ^
     --noconfirm ^
